@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Mandiri: Pemetaan Gaya Belajar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful analytics visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+        }
+        .option-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-height-screen text-slate-800 gradient-bg flex flex-col justify-between min-h-screen">
+
+    <!-- Top Navigation / Header -->
+    <header class="border-b border-slate-100 bg-white/85 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-200">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 block">Asesmen Psikologi Belajar</span>
+                    <h1 class="text-base font-bold text-slate-800 tracking-tight">SMANTISA Navigator</h1>
+                </div>
+            </div>
+            <div id="badge-pass" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 items-center gap-1.5 animate-pulse">
+                <span class="h-2 w-2 rounded-full bg-amber-500"></span> Putaran 2 (Sisa Soal)
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full flex items-center justify-center">
+        
+        <!-- 1. LANDING SCREEN -->
+        <section id="screen-landing" class="w-full bg-white rounded-3xl border border-slate-100 p-8 md:p-12 shadow-xl shadow-slate-100/50 space-y-8">
+            <div class="text-center space-y-4">
+                <div class="inline-flex p-3 bg-indigo-50 text-indigo-600 rounded-2xl mb-2">
+                    <i class="fa-solid fa-chart-line text-3xl"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">PEMETAAN GAYA BELAJAR</h2>
+                <p class="text-slate-500 max-w-xl mx-auto text-base">Temukan cara kerja otakmu dalam menyerap informasi secara optimal melalui instrumen psikometrik komprehensif ini.</p>
+            </div>
+
+            <!-- Instructions Card -->
+            <div class="bg-indigo-50/50 rounded-2xl p-6 border border-indigo-100/60 space-y-4">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-indigo-600"></i> INSTRUKSI PENGERJAAN
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Bacalah setiap pernyataan dengan teliti, berikan angka <strong>0, 1, atau 2</strong> dengan ketentuan:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-sm">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 text-rose-600 font-bold mb-2">0</span>
+                            <p class="font-medium text-slate-800 text-xs">Sama sekali tidak sesuai</p>
+                        </div>
+                        <span class="text-slate-400 text-[11px] mt-2 block">Pernyataan tidak mencerminkan dirimu sama sekali.</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-50 text-amber-600 font-bold mb-2">1</span>
+                            <p class="font-medium text-slate-800 text-xs">Sebagian sesuai</p>
+                        </div>
+                        <span class="text-slate-400 text-[11px] mt-2 block">Ada poin atau bagian tertentu saja yang terasa cocok.</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 font-bold mb-2">2</span>
+                            <p class="font-medium text-slate-800 text-xs">Sangat sesuai</p>
+                        </div>
+                        <span class="text-slate-400 text-[11px] mt-2 block">Sangat menggambarkan kebiasaan belajarmu sehari-hari.</span>
+                    </div>
+                </div>
+                <div class="border-t border-indigo-100/60 pt-4 mt-2">
+                    <p class="text-xs text-slate-500 leading-relaxed flex items-start gap-2">
+                        <i class="fa-solid fa-clock text-indigo-500 mt-0.5"></i>
+                        <span>
+                            <strong>Aturan Waktu:</strong> Anda memiliki waktu <strong>90 menit</strong> untuk setiap soal di Putaran 1. Jika terlewati, soal akan otomatis disimpan dan diujikan kembali di akhir dengan batas waktu ketat <strong>90 detik</strong>.
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center pt-4">
+                <button onclick="startAssessment()" class="px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg rounded-2xl shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-0.5 focus:ring-4 focus:ring-indigo-200">
+                    Mulai Asesmen <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. ASSESSMENT SCREEN (ACTIVE) -->
+        <section id="screen-assessment" class="hidden w-full space-y-6">
+            
+            <!-- Progress and Timer Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <!-- Progress bar and indicators -->
+                <div class="flex-grow space-y-2">
+                    <div class="flex justify-between text-xs font-semibold text-slate-500">
+                        <span id="label-progress">Pernyataan 0 dari 70</span>
+                        <span id="label-percent">0% Selesai</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="bar-progress" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <!-- Timer Display -->
+                <div class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 self-start md:self-auto min-w-[150px] justify-center">
+                    <i class="fa-solid fa-stopwatch text-indigo-600 text-lg animate-pulse"></i>
+                    <div class="text-right">
+                        <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider" id="timer-title">WAKTU PERTANYAAN</span>
+                        <span class="text-lg font-mono font-bold text-slate-800 tracking-tight" id="timer-countdown">90:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-8 md:p-12 shadow-xl shadow-slate-100/50 space-y-8 relative overflow-hidden">
+                <!-- Decorative background elements -->
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500"></div>
+
+                <!-- Card Info -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full" id="question-badge-number">Pernyataan #1</span>
+                    <span class="text-xs text-slate-400" id="round-indicator">Putaran 1</span>
+                </div>
+
+                <!-- The Question Text -->
+                <div class="min-h-[100px] flex items-center justify-center">
+                    <p id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 leading-relaxed text-center px-4">
+                        Memuat pernyataan...
+                    </p>
+                </div>
+
+                <!-- Response Options (0, 1, 2) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                    <button onclick="submitAnswer(0)" class="option-card group text-left p-5 rounded-2xl border-2 border-slate-100 hover:border-indigo-600 bg-white hover:bg-slate-50/50 transition-all duration-200 focus:outline-none flex flex-col justify-between min-h-[140px]">
+                        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-600 font-bold transition-colors">0</span>
+                        <div class="mt-4">
+                            <p class="font-bold text-slate-800 text-sm">Tidak Sesuai</p>
+                            <p class="text-xs text-slate-400 mt-1">Sama sekali tidak cocok dengan diri saya.</p>
+                        </div>
+                    </button>
+                    <button onclick="submitAnswer(1)" class="option-card group text-left p-5 rounded-2xl border-2 border-slate-100 hover:border-indigo-600 bg-white hover:bg-slate-50/50 transition-all duration-200 focus:outline-none flex flex-col justify-between min-h-[140px]">
+                        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-600 font-bold transition-colors">1</span>
+                        <div class="mt-4">
+                            <p class="font-bold text-slate-800 text-sm">Sebagian Sesuai</p>
+                            <p class="text-xs text-slate-400 mt-1">Hanya sebagian poin yang cocok dengan saya.</p>
+                        </div>
+                    </button>
+                    <button onclick="submitAnswer(2)" class="option-card group text-left p-5 rounded-2xl border-2 border-slate-100 hover:border-indigo-600 bg-white hover:bg-slate-50/50 transition-all duration-200 focus:outline-none flex flex-col justify-between min-h-[140px]">
+                        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-600 font-bold transition-colors">2</span>
+                        <div class="mt-4">
+                            <p class="font-bold text-slate-800 text-sm">Sangat Sesuai</p>
+                            <p class="text-xs text-slate-400 mt-1">Sangat akurat mencerminkan diri saya.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skip / Assist Panel -->
+            <div class="flex justify-between items-center bg-slate-100/50 p-4 rounded-2xl border border-slate-200/40">
+                <button onclick="skipQuestion()" id="btn-skip" class="px-5 py-2.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-xl transition-all">
+                    <i class="fa-solid fa-forward mr-1.5"></i> Lewati & Jawab di Putaran 2
+                </button>
+
+                <!-- Debug/Testing Utility to help evaluate timeouts easily -->
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest hidden md:inline">Simulator Evaluasi:</span>
+                    <button onclick="triggerImmediateTimeout()" class="px-3 py-1.5 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-all" title="Simulasikan waktu habis seketika">
+                        <i class="fa-solid fa-bolt mr-1"></i> Paksa Timeout (3s)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RESULTS SCREEN -->
+        <section id="screen-results" class="hidden w-full space-y-8">
+            <div class="bg-white rounded-3xl border border-slate-100 p-8 md:p-12 shadow-xl shadow-slate-100/50 space-y-8">
+                
+                <!-- Results Header -->
+                <div class="text-center space-y-3">
+                    <span class="text-xs font-extrabold text-indigo-600 uppercase tracking-widest bg-indigo-50 px-4 py-1.5 rounded-full">Hasil Pemetaan Selesai</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">PROFIL GAYA BELAJAR ANDA</h2>
+                    <p class="text-slate-500 max-w-xl mx-auto text-sm">Analisis di bawah ini merangkum kecenderungan metode belajar yang paling tepat untuk mengoptimalkan potensi akademis Anda.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-t border-b border-slate-100 py-8">
+                    <!-- Chart Section -->
+                    <div class="lg:col-span-6 flex justify-center items-center">
+                        <div class="w-full max-w-[360px] aspect-square">
+                            <canvas id="chart-gaya-belajar"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Dominant Style Banner Card -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-6 space-y-3">
+                            <span class="text-[10px] font-bold text-indigo-500 uppercase tracking-wider block">Gaya Belajar Dominan</span>
+                            <h3 class="text-2xl font-extrabold text-indigo-900" id="dominant-title">Nama Gaya Belajar</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed" id="dominant-desc">Deskripsi gaya belajar dominan Anda akan dimuat di sini secara otomatis berdasarkan hasil akumulasi skor tertinggi.</p>
+                        </div>
+
+                        <!-- General Tip -->
+                        <div class="flex gap-3 text-xs text-slate-500 bg-slate-50 p-4 rounded-xl border border-slate-150">
+                            <i class="fa-solid fa-lightbulb text-indigo-500 text-base mt-0.5"></i>
+                            <p class="leading-relaxed"><strong>Tips Optimal:</strong> Kombinasikan gaya belajar dominan Anda dengan gaya belajar sekunder untuk menciptakan variasi belajar yang paling tahan lama dari rasa bosan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scores Breakdown Table -->
+                <div class="space-y-4">
+                    <h4 class="font-extrabold text-slate-900 text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-indigo-600"></i> Rincian Skor Per Kategori
+                    </h4>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-100">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/70 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase">
+                                    <th class="p-4">Kategori Gaya Belajar</th>
+                                    <th class="p-4">Skor (Maks 20)</th>
+                                    <th class="p-4">Persentase</th>
+                                    <th class="p-4">Tingkat Kecocokan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-scores" class="text-sm divide-y divide-slate-100">
+                                <!-- Dynamic Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="text-center pt-4">
+                    <button onclick="resetAssessment()" class="px-6 py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm rounded-xl transition-all shadow-md">
+                        <i class="fa-solid fa-rotate-left mr-2"></i> Ulangi Asesmen
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Simple Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-800">
+            <span id="toast-icon-box" class="h-6 w-6 rounded-full flex items-center justify-center text-xs"></span>
+            <span id="toast-message" class="text-xs font-semibold text-slate-200">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-100 py-6 bg-white">
+        <div class="max-w-5xl mx-auto px-4 text-center space-y-1">
+            <p class="text-xs font-bold text-slate-400">SMA NEGERI 3 SALATIGA</p>
+            <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Tugas Akhir Guru BK &copy; 2026 - Salatiga, Indonesia</p>
+        </div>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // ==========================================
+        // 1. DATA PERTANYAAN (70 Pernyataan Terstruktur)
+        // ==========================================
+        const questionsData = [
+            { id: 1, category: "Solitary", text: "Anda mempunyai ketertarikan atau hobi tersendiri yang kamu lebih suka melakukannya sendirian." },
+            { id: 2, category: "Logical", text: "Anda menyusun rencana dan agenda perjalanan. Anda mengumpulkan daftar terperinci, seperti daftar hal-hal yang harus dilakukan, dan Anda memberi nomor dan memberi prioritas hal-hal tersebut." },
+            { id: 3, category: "Aural", text: "Jingle, tema, atau potongan dari lagu-lagu muncul di pikiran Anda secara acak/random." },
+            { id: 4, category: "Logical", text: "Anda lebih memilih mempelajari matematika dan sains di sekolah." },
+            { id: 5, category: "Solitary", text: "Anda bahagia di sekolah/instansi Anda. Anda menyukai beberapa hal sendirian dan jauh dari yg lain." },
+            { id: 6, category: "Social", text: "Anda menikmati belajar di dalam kelas bersama orang lain. Anda menikmati interaksi yang membantu pembelajaran Anda." },
+            { id: 7, category: "Verbal", text: "Anda suka membaca segala hal, seperti buku, majalah, menu, kardus susu, tulisan-tulisan di bungkus makanan, dll." },
+            { id: 8, category: "Visual", text: "Anda dapat dengan mudah memvisualisasikan objek, bangunan, situasi, dll dari denah atau deskripsi." },
+            { id: 9, category: "Solitary", text: "Anda berorientasi pada tujuan dan tahu arah yang Anda tuju." },
+            { id: 10, category: "Social", text: "Anda lebih suka permainan dan olahraga tim seperti sepak bola, bola basket, bola voli, dll." },
+            { id: 11, category: "Visual", text: "Anda dapat melakukan navigasi dengan baik dan menggunakan peta dengan mudah. Anda jarang tersesat. Anda memiliki orientasi terhadap arah yang baik. Anda biasanya tahu ke arah mana Utara." },
+            { id: 12, category: "Solitary", text: "Anda lebih suka belajar atau bekerja sendirian." },
+            { id: 13, category: "Social", text: "Anda suka menjadi mentor atau memandu orang lain." },
+            { id: 14, category: "Solitary", text: "Anda menghabiskan waktu sendirian untuk merenung dan memikirkan aspek-aspek penting dalam hidup Anda." },
+            { id: 15, category: "Verbal", text: "Dalam percakapan biasa, Anda sering mengacu pada hal-hal lain yang pernah Anda dengar atau baca." },
+            { id: 16, category: "Logical", text: "Anda senang menemukan hubungan antara angka dan objek. Anda suka mengkategorikan atau mengelompokkan hal-hal untuk membantu Anda memahami hubungan di antara objek tersebut." },
+            { id: 17, category: "Solitary", text: "Anda menyimpan jurnal/diari/catatan untuk merekam pemikiran/ide Anda." },
+            { id: 18, category: "Social", text: "Anda berkomunikasi dengan baik dengan orang lain, dan anda sering menjadi moderator/pengengah bagi teman-teman anda." },
+            { id: 19, category: "Physical", text: "Anda suka hal-hal tentang olahraga dan berolahraga." },
+            { id: 20, category: "Social", text: "Anda suka mendengarkan. Orang senang berbicara dengan Anda karena mereka merasa Anda memahami mereka." },
+            { id: 21, category: "Aural", text: "Anda suka mendengarkan musik: di mobil/angkutan, saat belajar, atau saat bekerja." },
+            { id: 22, category: "Logical", text: "Anda dapat menyeimbangkan keuangan, dan Anda suka menetapkan anggaran/budget (mengatur keuangan) dan menetapkan tujuan numerik lainnya." },
+            { id: 23, category: "Social", text: "Anda memiliki sejumlah teman yang sangat dekat." },
+            { id: 24, category: "Physical", text: "Anda menggunakan banyak gerakan tangan atau bahasa tubuh fisik lainnya saat berkomunikasi dengan orang lain." },
+            { id: 25, category: "Verbal", text: "Bahasa Inggris, Bahasa asing, bahasa dan sastra Indonesia adalah mata pelajaran favorit di sekolah." },
+            { id: 26, category: "Physical", text: "Anda suka membuat model/replika, atau membuat puzzle." },
+            { id: 27, category: "Social", text: "Anda lebih suka membicarakan masalah, isu-isu, atau ide dengan orang lain, daripada mengerjakannya sendiri." },
+            { id: 28, category: "Aural", text: "Musik adalah pelajaran favorit anda." },
+            { id: 29, category: "Visual", text: "Di sekolah Anda lebih suka seni rupa, gambar, geometri." },
+            { id: 30, category: "Verbal", text: "Anda suka bercerita, menggunakan metafora, atau anekdot." },
+            { id: 31, category: "Logical", text: "Anda suka mengidentifikasi kelemahan logika dalam kata-kata dan tindakan orang lain." },
+            { id: 32, category: "Visual", text: "Anda suka menggunakan kamera (memotret) atau merekam video untuk mengabadikan hal-hal di sekitar Anda." },
+            { id: 33, category: "Aural", text: "Anda menggunakan ritme atau sajak untuk mengingat sesuatu, misalnya nomor telepon, kata sandi, ucapan kecil lainnya." },
+            { id: 34, category: "Physical", text: "Di sekolah Anda menyukai olahraga, pengerjaan kayu atau logam, kerajinan tangan, patung, tembikar." },
+            { id: 35, category: "Verbal", text: "Anda memiliki kosakata yang bagus, dan suka menggunakan kata yang tepat pada waktu yang tepat." },
+            { id: 36, category: "Physical", text: "Anda menyukai tekstur dan nuansa dari pakaian, furnitur, atau objek lainnya." },
+            { id: 37, category: "Solitary", text: "Anda lebih suka berlibur di pulau terpencil daripada resort atau kapal pesiar dengan banyak orang lain di sekitarnya." },
+            { id: 38, category: "Visual", text: "Anda menyukai buku dengan banyak diagram atau ilustrasi." },
+            { id: 39, category: "Verbal", text: "Anda dengan mudah mengekspresikan diri, baik secara lisan maupun tertulis. Anda dapat memberikan penjelasan yang jelas kepada orang lain." },
+            { id: 40, category: "Social", text: "Anda suka bermain game dengan orang lain, seperti kartu dan permainan papan (catur, monopoli, ular tangga, dll)." },
+            { id: 41, category: "Logical", text: "Anda menggunakan contoh dan referensi khusus untuk mendukung dan memperjelas sudut pandang Anda." },
+            { id: 42, category: "Aural", text: "Anda memperhatikan suara dari berbagai hal. Anda dapat membedakan antara instrumen-instrumen/alat-alat, atau mobil, atau pesawat terbang, berdasarkan suaranya." },
+            { id: 43, category: "Visual", text: "Anda memiliki rasa (sense) yang bagus akan warna." },
+            { id: 44, category: "Verbal", text: "Anda suka membuat permainan kata-kata, bersilat lidah, membuat sajak/puisi." },
+            { id: 45, category: "Physical", text: "Anda suka memikirkan ide, masalah, atau masalah saat melakukan sesuatu yang bersifat fisik." },
+            { id: 46, category: "Solitary", text: "Kamu membaca buku-buku pengembangan diri, atau pernah mengikuti workshop pengembangan diri, atau melakukan hal serupa untuk lebih mengenal diri sendiri." },
+            { id: 47, category: "Aural", text: "Anda dapat memainkan alat musik atau bernyanyi pada (atau mendekati) kunci (not)." },
+            { id: 48, category: "Verbal", text: "Anda suka teka-teki silang, scrabble, atau tebak-tebakan." },
+            { id: 49, category: "Logical", text: "Anda menyukai permainan logika dan permainan asah otak. Anda suka catur dan permainan strategi lainnya." },
+            { id: 50, category: "Social", text: "Anda suka keluar rumah dan bersama orang lain di pesta atau acara lainnya." },
+            { id: 51, category: "Aural", text: "Anda kadang-kadang menyadari bahwa Anda mengetuk musik pada waktunya, atau Anda secara alami mulai bersenandung atau bersiul. Bahkan setelah hanya mendengarkan nada beberapa kali, Anda dapat mengingatnya." },
+            { id: 52, category: "Verbal", text: "Anda memecahkan masalah dengan 'berpikir keras' - membicarakan masalah, pertanyaan, kemungkinan solusi, dll." },
+            { id: 53, category: "Physical", text: "Anda menikmati seni tari/dance atau anda suka menari." },
+            { id: 54, category: "Solitary", text: "Anda lebih suka bekerja untuk diri sendiri - atau Anda telah banyak memikirkannya." },
+            { id: 55, category: "Aural", text: "Anda tidak suka suara/nuansa keheningan. Anda lebih suka jika ada musik latar atau suara lain daripada keheningan." },
+            { id: 56, category: "Physical", text: "Anda menyukai wahana taman hiburan yang melibatkan banyak aksi fisik, atau Anda sangat membencinya karena Anda sangat peka terhadap efek kekuatan fisik pada tubuh Anda." },
+            { id: 57, category: "Visual", text: "Anda dapat menggambar dengan baik, dan Anda menggambar atau mencoret-coret di notepad/buku/kertas saat berpikir atau mencari ide." },
+            { id: 58, category: "Logical", text: "Anda dengan mudah bekerja dengan angka, dan dapat melakukan perhitungan yang layak di kepala Anda." },
+            { id: 59, category: "Visual", text: "Anda menggunakan diagram dan coretan untuk mengkomunikasikan ide dan konsep. Anda menyukai papan tulis dan pena/spidol berwarna." },
+            { id: 60, category: "Aural", text: "Anda mendengar hal-hal kecil yang orang lain tidak." },
+            { id: 61, category: "Physical", text: "Anda lebih suka menyentuh atau memegang sesuatu secara fisik untuk memahami cara kerjanya." },
+            { id: 62, category: "Social", text: "Anda baik-baik saja untuk mengambil peran pemimpin dan menunjukkan/memimpin orang lain jalan ke depan." },
+            { id: 63, category: "Verbal", text: "Anda dengan mudah menyerap informasi melalui bacaan, kaset audio, atau ceramah. Kata-kata yang sebenarnya kembali kepada Anda dengan mudah." },
+            { id: 64, category: "Logical", text: "Anda suka memahami bagaimana dan mengapa sesuatu bekerja. Anda tetap up to date dengan sains dan teknologi." },
+            { id: 65, category: "Visual", text: "Anda adalah seorang pengotak-atik. Anda suka memisahkan/membongkar sesuatu, dan dapat mengembalikannya ke bentuk semula dengan baik. Anda dapat dengan mudah mengikuti instruksi yang tersaji dalam diagram." },
+            { id: 66, category: "Aural", text: "Musik membangkitkan emosi dan gambaran yang kuat saat Anda mendengarkannya. Musik menonjol dalam ingatan Anda." },
+            { id: 67, category: "Solitary", text: "Anda berpikir secara mandiri. Anda tahu bagaimana Anda berpikir dan Anda mengambil keputusan sendiri. Anda memahami kekuatan dan kelemahan Anda sendiri." },
+            { id: 68, category: "Physical", text: "Anda suka berkebun atau bekerja dengan tangan di gudang di belakang." },
+            { id: 69, category: "Visual", text: "Anda menyukai seni visual, lukisan, patung. Anda suka teka-teki dan labirin." },
+            { id: 70, category: "Logical", text: "Anda menggunakan proses langkah demi langkah yang spesifik untuk menyelesaikan masalah." }
+        ];
+
+        // Ensure sorted by ID
+        questionsData.sort((a, b) => a.id - b.id);
+
+        const categoryMeta = {
+            Visual: { name: "Visual (Spasial)", color: "rgba(99, 102, 241, 1)", bg: "bg-indigo-50", text: "text-indigo-700", border: "border-indigo-150", desc: "Anda sangat menyukai materi dalam bentuk grafik, bagan, diagram, atau peta pikiran." },
+            Verbal: { name: "Verbal (Linguistik)", color: "rgba(236, 72, 153, 1)", bg: "bg-pink-50", text: "text-pink-700", border: "border-pink-150", desc: "Anda unggul dalam pemahaman melalui tulisan, bacaan, pembicaraan, dan diskusi terstruktur." },
+            Aural: { name: "Aural (Auditori)", color: "rgba(59, 130, 246, 1)", bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-150", desc: "Anda paling cepat memahami materi melalui penjelasan langsung, suara, jingle, lagu, atau ritme audio." },
+            Physical: { name: "Physical (Kinestetik)", color: "rgba(245, 158, 11, 1)", bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-150", desc: "Anda belajar paling baik saat melatih gerakan tubuh, menyentuh obyek nyata, atau bergerak aktif." },
+            Logical: { name: "Logical (Matematis)", color: "rgba(16, 185, 129, 1)", bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-150", desc: "Anda menyukai pemecahan masalah rasional, perangkaan numerik, klasifikasi logika, dan riset sains." },
+            Social: { name: "Social (Interpersonal)", color: "rgba(139, 92, 246, 1)", bg: "bg-violet-50", text: "text-violet-700", border: "border-violet-150", desc: "Anda sangat berenergi tinggi jika belajar dalam kelompok, berdiskusi tim, dan melakukan kolaborasi sosial." },
+            Solitary: { name: "Solitary (Intrapersonal)", color: "rgba(100, 116, 139, 1)", bg: "bg-slate-100", text: "text-slate-700", border: "border-slate-200", desc: "Anda memiliki fokus sangat tinggi bila belajar sendirian, merefleksikan catatan diari, dan menentukan goals pribadi." }
+        };
+
+        // ==========================================
+        // 2. STATE VARIABEL APLIKASI
+        // ==========================================
+        let answers = {}; // Maps question ID -> score (0, 1, 2)
+        let firstPassQueue = Array.from({length: 70}, (_, i) => i); // Indexes 0-69
+        let secondPassQueue = []; // Indexes that were skipped
+        
+        let currentQueue = firstPassQueue;
+        let currentQueueIndex = 0;
+        let currentPass = 1; // 1 or 2
+        
+        let timeLeft = 0;
+        let timerInterval = null;
+        let chartInstance = null;
+
+        // Configuration values (sec)
+        const PASS_1_DURATION_SEC = 90 * 60; // 90 Minutes
+        const PASS_2_DURATION_SEC = 90;      // 90 Seconds
+
+        // ==========================================
+        // 3. CORE FUNCTIONS (ALUR PENGERJAAN)
+        // ==========================================
+        function startAssessment() {
+            document.getElementById("screen-landing").classList.add("hidden");
+            document.getElementById("screen-assessment").classList.remove("hidden");
+            
+            // Initialize
+            answers = {};
+            secondPassQueue = [];
+            currentQueue = firstPassQueue;
+            currentQueueIndex = 0;
+            currentPass = 1;
+
+            document.getElementById("badge-pass").classList.add("hidden");
+            document.getElementById("btn-skip").classList.remove("hidden");
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQueueIndex >= currentQueue.length) {
+                handleEndOfPass();
+                return;
+            }
+
+            const qIndex = currentQueue[currentQueueIndex];
+            const q = questionsData[qIndex];
+
+            // Render UI
+            document.getElementById("question-text").innerText = q.text;
+            document.getElementById("question-badge-number").innerText = `Pernyataan #${q.id}`;
+            document.getElementById("round-indicator").innerText = `Putaran ${currentPass}`;
+            
+            // Progress Labels
+            updateProgress();
+
+            // Set Timer
+            timeLeft = (currentPass === 1) ? PASS_1_DURATION_SEC : PASS_2_DURATION_SEC;
+            startTimer();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(answers).length;
+            const progressPercent = (answeredCount / 70) * 100;
+            
+            document.getElementById("bar-progress").style.width = `${progressPercent}%`;
+            document.getElementById("label-progress").innerText = `Pernyataan ${answeredCount} dari 70`;
+            document.getElementById("label-percent").innerText = `${Math.round(progressPercent)}% Selesai`;
+        }
+
+        // Timer controller
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            updateTimerDisplay();
+            document.getElementById("timer-title").innerText = currentPass === 1 ? "Putaran 1 (Maks 90m)" : "Putaran 2 (Maks 90s)";
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById("timer-countdown").innerText = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            // Warn below critical times
+            const countdownEl = document.getElementById("timer-countdown");
+            if ((currentPass === 1 && timeLeft < 60) || (currentPass === 2 && timeLeft < 15)) {
+                countdownEl.classList.add("text-rose-600");
+                countdownEl.classList.remove("text-slate-800");
+            } else {
+                countdownEl.classList.remove("text-rose-600");
+                countdownEl.classList.add("text-slate-800");
+            }
+        }
+
+        // ==========================================
+        // 4. TIMEOUT & SKIP HANDLERS
+        // ==========================================
+        function handleTimeout() {
+            const qIndex = currentQueue[currentQueueIndex];
+            const q = questionsData[qIndex];
+
+            if (currentPass === 1) {
+                // First Pass auto-skip to round 2
+                secondPassQueue.push(qIndex);
+                showToast("fa-regular fa-clock text-amber-500", "Sistem", "Waktu habis! Pernyataan ini disimpan ke Putaran 2.");
+                advance();
+            } else {
+                // Second Pass auto-score to 0
+                answers[q.id] = 0;
+                showToast("fa-regular fa-clock text-rose-500", "Sistem", "Waktu habis pada Putaran 2! Skor otomatis diatur ke 0.");
+                advance();
+            }
+        }
+
+        function skipQuestion() {
+            const qIndex = currentQueue[currentQueueIndex];
+            
+            // Double check if already added
+            if (!secondPassQueue.includes(qIndex)) {
+                secondPassQueue.push(qIndex);
+            }
+            
+            showToast("fa-solid fa-arrow-right-to-bracket text-indigo-500", "Info", "Pernyataan disimpan untuk Putaran 2.");
+            advance();
+        }
+
+        function triggerImmediateTimeout() {
+            timeLeft = 3;
+            updateTimerDisplay();
+            showToast("fa-solid fa-bolt text-rose-500", "Simulasi", "Waktu dipercepat ke 3 detik.");
+        }
+
+        function submitAnswer(score) {
+            const qIndex = currentQueue[currentQueueIndex];
+            const q = questionsData[qIndex];
+            
+            answers[q.id] = score;
+            advance();
+        }
+
+        function advance() {
+            currentQueueIndex++;
+            loadQuestion();
+        }
+
+        // Transition between rounds or showing result
+        function handleEndOfPass() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            if (currentPass === 1) {
+                if (secondPassQueue.length > 0) {
+                    // Transition to Round 2
+                    currentPass = 2;
+                    currentQueue = secondPassQueue;
+                    currentQueueIndex = 0;
+                    
+                    document.getElementById("badge-pass").classList.remove("hidden");
+                    document.getElementById("badge-pass").classList.add("flex");
+                    document.getElementById("btn-skip").classList.add("hidden"); // Can't skip on pass 2
+
+                    showToast("fa-solid fa-repeat text-amber-500", "Putaran 2 Dimulai", `Menyelesaikan ${secondPassQueue.length} soal terlewati (Maks 90 Detik per soal)`);
+                    loadQuestion();
+                } else {
+                    // All answered on Pass 1
+                    finishAssessment();
+                }
+            } else {
+                // End of Pass 2, ensure all unanswered items in queue have 0
+                secondPassQueue.forEach(qIdx => {
+                    const qId = questionsData[qIdx].id;
+                    if (answers[qId] === undefined) {
+                        answers[qId] = 0;
+                    }
+                });
+                finishAssessment();
+            }
+        }
+
+        // ==========================================
+        // 5. PENYUSUNAN SKOR & TAMPILAN AKHIR
+        // ==========================================
+        function finishAssessment() {
+            document.getElementById("screen-assessment").classList.add("hidden");
+            document.getElementById("screen-results").classList.remove("hidden");
+            document.getElementById("badge-pass").classList.add("hidden");
+
+            // 1. Calculate scores
+            const scores = { Visual: 0, Verbal: 0, Aural: 0, Physical: 0, Logical: 0, Social: 0, Solitary: 0 };
+            
+            questionsData.forEach(q => {
+                const score = answers[q.id] !== undefined ? answers[q.id] : 0;
+                scores[q.category] += score;
+            });
+
+            // 2. Compute category statuses and update table
+            const tbody = document.getElementById("table-body-scores");
+            tbody.innerHTML = ""; // Clear
+            
+            let dominantCategory = "";
+            let maxScore = -1;
+
+            Object.keys(scores).forEach(cat => {
+                const score = scores[cat];
+                const percent = (score / 20) * 100; // max score is 20 (10 questions * max score 2)
+                let status = "Rendah";
+                let statusColor = "bg-rose-50 text-rose-700 border-rose-100";
+
+                if (percent >= 70) {
+                    status = "Tinggi (Dominan)";
+                    statusColor = "bg-emerald-50 text-emerald-700 border-emerald-100";
+                } else if (percent >= 40) {
+                    status = "Sedang";
+                    statusColor = "bg-amber-50 text-amber-700 border-amber-100";
+                }
+
+                if (score > maxScore) {
+                    maxScore = score;
+                    dominantCategory = cat;
+                }
+
+                // Append Table Row
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="p-4 font-bold text-slate-800 flex items-center gap-2">
+                            <span class="inline-block w-3 h-3 rounded-full" style="background-color: ${categoryMeta[cat].color}"></span>
+                            ${categoryMeta[cat].name}
+                        </td>
+                        <td class="p-4 font-semibold text-slate-700">${score} <span class="text-xs text-slate-400">/ 20</span></td>
+                        <td class="p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-800 text-xs w-8">${Math.round(percent)}%</span>
+                                <div class="w-24 bg-slate-100 rounded-full h-2">
+                                    <div class="h-2 rounded-full" style="width: ${percent}%; background-color: ${categoryMeta[cat].color}"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <span class="px-2.5 py-1 text-[11px] font-semibold rounded-full border ${statusColor}">
+                                ${status}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // 3. Populate Dominant Advice Info
+            document.getElementById("dominant-title").innerText = categoryMeta[dominantCategory].name;
+            document.getElementById("dominant-desc").innerText = `${categoryMeta[dominantCategory].desc} Taktik belajar yang ideal: buat rangkuman berdasarkan kecenderungan ini guna mempercepat pemahaman materi yang sulit secara efektif.`;
+
+            // 4. Render Radar Chart
+            renderChart(scores);
+        }
+
+        function renderChart(scores) {
+            const ctx = document.getElementById('chart-gaya-belajar').getContext('2d');
+            
+            // Destroy existing if re-testing
+            if (chartInstance) chartInstance.destroy();
+
+            const labels = Object.keys(scores).map(key => categoryMeta[key].name);
+            const dataValues = Object.keys(scores).map(key => scores[key]);
+            const colors = Object.keys(scores).map(key => categoryMeta[key].color);
+
+            chartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Skor Gaya Belajar',
+                        data: dataValues,
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: colors,
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(99, 102, 241, 1)',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { color: '#f1f5f9' },
+                            grid: { color: '#f1f5f9' },
+                            suggestedMin: 0,
+                            suggestedMax: 20,
+                            ticks: { stepSize: 5, color: '#94a3b8', font: { size: 10 } },
+                            pointLabels: { color: '#64748b', font: { size: 10, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function resetAssessment() {
+            document.getElementById("screen-results").classList.add("hidden");
+            document.getElementById("screen-landing").classList.remove("hidden");
+        }
+
+        // ==========================================
+        // 6. HELPER TOAST NOTIFIKASI
+        // ==========================================
+        function showToast(iconClass, title, message) {
+            const toast = document.getElementById("toast");
+            const iconBox = document.getElementById("toast-icon-box");
+            const msgBox = document.getElementById("toast-message");
+
+            iconBox.className = `h-6 w-6 rounded-full flex items-center justify-center text-xs bg-slate-800 border border-slate-700`;
+            iconBox.innerHTML = `<i class="${iconClass}"></i>`;
+            msgBox.innerHTML = `<strong>${title}:</strong> ${message}`;
+
+            toast.classList.remove("translate-y-20", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
